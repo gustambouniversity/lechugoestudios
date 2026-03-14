@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MAI COMELONA</title>
+
+<link rel="icon" href="icono.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:'Fredoka',sans-serif;
+background:url("fondo.jpg") center/cover no-repeat;
+height:100vh;
+color:white;
+}
+
+/* SPLASH */
+
+#splash{
+position:fixed;
+width:100%;
+height:100%;
+z-index:9999;
+}
+
+#splash img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* MENU */
+
+#menu{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+display:none;
+}
+
+#logo{
+width:320px;
+max-width:80vw;
+margin-bottom:30px;
+}
+
+.menuBtn{
+display:block;
+margin:14px auto;
+width:240px;
+padding:16px;
+font-size:18px;
+border:none;
+border-radius:16px;
+background:linear-gradient(#ff7ac8,#ff4fa0);
+color:white;
+box-shadow:0 6px #b03070;
+cursor:pointer;
+}
+
+.menuDark{
+display:block;
+margin:14px auto;
+width:240px;
+padding:14px;
+font-size:16px;
+border:none;
+border-radius:12px;
+background:rgba(0,0,0,0.6);
+color:white;
+cursor:pointer;
+}
+
+/* MINI MENU */
+
+#gear{
+position:fixed;
+top:15px;
+right:15px;
+font-size:28px;
+background:#000a;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+z-index:20;
+}
+
+#settings{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+z-index:15;
+text-align:center;
+padding-top:120px;
+}
+
+/* GAME */
+
+#game{
+display:none;
+}
+
+#scoreBox{
+display:none;
+position:absolute;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#000a;
+padding:10px 20px;
+border-radius:10px;
+}
+
+/* PROGRESS */
+
+#progressBar{
+display:none;
+position:absolute;
+top:60px;
+left:50%;
+transform:translateX(-50%);
+width:70%;
+height:16px;
+background:#333;
+border-radius:10px;
+}
+
+#progress{
+height:100%;
+width:0%;
+background:#ff6fb5;
+border-radius:10px;
+}
+
+#cakeIcon{
+position:absolute;
+top:-20px;
+right:-10px;
+font-size:24px;
+}
+
+/* PERSONAJE */
+
+#mai{
+position:absolute;
+bottom:40px;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:140px;
+}
+
+.head{
+width:85px;
+height:85px;
+background:#8a4b2a;
+border-radius:50%;
+margin:auto;
+position:relative;
+}
+
+.eye{
+width:10px;
+height:10px;
+background:black;
+border-radius:50%;
+position:absolute;
+top:30px;
+}
+
+.eye.left{left:20px}
+.eye.right{right:20px}
+
+.mouth{
+width:28px;
+height:6px;
+background:#000;
+border-radius:10px;
+position:absolute;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.chew{
+animation:chew .2s alternate 4;
+}
+
+@keyframes chew{
+0%{height:6px}
+100%{height:18px}
+}
+
+.body{
+width:110px;
+height:50px;
+background:#ff7fc0;
+border-radius:25px;
+margin:auto;
+margin-top:-10px;
+}
+
+/* OBJETOS */
+
+.object{
+position:absolute;
+width:70px;
+}
+
+/* TEXTO SOBRE MAI */
+
+#bodria{
+position:absolute;
+bottom:170px;
+left:50%;
+transform:translateX(-50%);
+font-size:18px;
+font-weight:bold;
+color:white;
+text-shadow:0 0 10px black;
+display:none;
+}
+
+/* REGALO */
+
+#gift{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#000c;
+padding:20px;
+border-radius:14px;
+text-align:center;
+}
+
+#closeGift{
+position:absolute;
+top:8px;
+right:12px;
+font-size:26px;
+cursor:pointer;
+}
+
+#gift img{
+width:220px;
+border-radius:10px;
+}
+
+/* CREDITOS */
+
+#credits{
+display:none;
+text-align:center;
+padding-top:60px;
+}
+
+#credits img{
+width:420px;
+max-width:90vw;
+margin-bottom:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="splash">
+<img src="splash.jpg">
+</div>
+
+<div id="gear" onclick="openSettings()">⚙</div>
+
+<div id="settings">
+
+<h2 id="configTitle">Configuración</h2>
+
+<button class="menuDark" onclick="setLang('es')" id="langES">Español</button>
+<button class="menuDark" onclick="setLang('ar')" id="langAR">Árabe</button>
+<button class="menuDark" onclick="setLang('oa')" id="langOA">Oaxaqueño</button>
+
+<button class="menuDark" onclick="toggleMusic()" id="musicBtn">Silenciar Música</button>
+<button class="menuDark" onclick="toggleSound()" id="soundBtn">Silenciar Sonido</button>
+
+<button class="menuDark" onclick="backMenu()" id="menuBtn">Volver al menú</button>
+
+<button class="menuDark" onclick="closeSettings()" id="closeBtn">Cerrar</button>
+
+</div>
+
+<div id="menu">
+
+<img id="logo" src="logo.png">
+
+<button class="menuBtn" onclick="startGame()" id="playBtn">JUGAR</button>
+<button class="menuBtn" onclick="showCredits()" id="creditsBtn">CRÉDITOS</button>
+<button class="menuBtn" onclick="exitGame()" id="exitBtn">SALIR</button>
+
+</div>
+
+<div id="credits">
+
+<img src="creditos.png">
+
+<p id="creditsText">
+created by lechugo and gustambouniversity<br>
+derechos reservados 2027
+</p>
+
+<button class="menuBtn" onclick="backMenu()" id="backBtn">VOLVER</button>
+
+</div>
+
+<div id="game">
+
+<div id="scoreBox">0 / 100</div>
+
+<div id="progressBar">
+<div id="progress"></div>
+<div id="cakeIcon">🎂</div>
+</div>
+
+<div id="bodria">SOY BODRIA</div>
+
+<div id="mai">
+
+<div class="head">
+<div class="eye left"></div>
+<div class="eye right"></div>
+<div class="mouth" id="mouth"></div>
+</div>
+
+<div class="body"></div>
+
+</div>
+
+</div>
+
+<div id="gift">
+
+<div id="closeGift" onclick="closeGift()">✖</div>
+
+<h2 id="giftText">
+felis cumpleaños mai<br>
+de parte de lechugo y cyan :3
+</h2>
+
+<img src="foto_mai.jpg">
+
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+<audio id="eatSound" src="eat.mp3"></audio>
+
+<script>
+
+setTimeout(()=>{
+splash.style.display="none"
+menu.style.display="block"
+},5000)
+
+let score=0
+let gameRunning=false
+let lang="es"
+
+const music=document.getElementById("music")
+const eatSound=document.getElementById("eatSound")
+const mouth=document.getElementById("mouth")
+const bodria=document.getElementById("bodria")
+
+music.volume=0.3
+
+function openSettings(){settings.style.display="block"}
+function closeSettings(){settings.style.display="none"}
+
+function toggleMusic(){music.muted=!music.muted}
+function toggleSound(){eatSound.muted=!eatSound.muted}
+
+function startGame(){
+
+menu.style.display="none"
+game.style.display="block"
+scoreBox.style.display="block"
+progressBar.style.display="block"
+
+score=0
+progress.style.width="0%"
+scoreBox.innerText="0 / 100"
+
+gameRunning=true
+
+music.play()
+
+spawnObjects()
+
+}
+
+function backMenu(){
+
+settings.style.display="none"
+game.style.display="none"
+credits.style.display="none"
+menu.style.display="block"
+
+score=0
+progress.style.width="0%"
+scoreBox.style.display="none"
+progressBar.style.display="none"
+
+document.querySelectorAll(".object").forEach(o=>o.remove())
+
+gameRunning=false
+
+}
+
+function showCredits(){
+menu.style.display="none"
+credits.style.display="block"
+}
+
+function exitGame(){
+window.close()
+}
+
+function closeGift(){
+gift.style.display="none"
+}
+
+function setLang(l){
+
+lang=l
+
+if(l=="ar"){
+
+document.body.dir="rtl"
+
+playBtn.innerText="لعب"
+creditsBtn.innerText="الاعتمادات"
+exitBtn.innerText="خروج"
+
+configTitle.innerText="الإعدادات"
+musicBtn.innerText="كتم الموسيقى"
+soundBtn.innerText="كتم الصوت"
+menuBtn.innerText="العودة للقائمة"
+closeBtn.innerText="إغلاق"
+
+creditsText.innerHTML="تم الإنشاء بواسطة lechugo و gustambouniversity<br>جميع الحقوق محفوظة 2027"
+
+bodria.innerText="أنا بودريا"
+
+}else{
+
+document.body.dir="ltr"
+
+playBtn.innerText="JUGAR"
+creditsBtn.innerText="CRÉDITOS"
+exitBtn.innerText="SALIR"
+
+configTitle.innerText="Configuración"
+musicBtn.innerText="Silenciar Música"
+soundBtn.innerText="Silenciar Sonido"
+menuBtn.innerText="Volver al menú"
+closeBtn.innerText="Cerrar"
+
+creditsText.innerHTML="created by lechugo and gustambouniversity<br>derechos reservados 2027"
+
+bodria.innerText="SOY BODRIA"
+
+}
+
+}
+
+function showBodria(){
+
+bodria.style.display="block"
+
+setTimeout(()=>{
+bodria.style.display="none"
+},800)
+
+}
+
+function spawnObjects(){
+
+setInterval(()=>{
+
+if(!gameRunning) return
+
+let obj=document.createElement("img")
+obj.className="object"
+
+let isTomo=Math.random()<0.5
+
+obj.src=isTomo?"tomo.png":"lechuga.png"
+obj.dataset.points=isTomo?2:5
+
+obj.style.left=Math.random()*window.innerWidth+"px"
+obj.style.top="-80px"
+
+document.body.appendChild(obj)
+
+let fall=setInterval(()=>{
+
+if(!gameRunning){
+obj.remove()
+clearInterval(fall)
+return
+}
+
+let y=parseInt(obj.style.top)||0
+obj.style.top=y+3+"px"
+
+checkCatch(obj)
+
+if(y>window.innerHeight){
+obj.remove()
+clearInterval(fall)
+}
+
+},30)
+
+},1300)
+
+}
+
+function checkCatch(obj){
+
+let rect=obj.getBoundingClientRect()
+let zone=mai.getBoundingClientRect()
+
+if(rect.bottom>zone.top && rect.left<zone.right && rect.right>zone.left){
+
+let points=parseInt(obj.dataset.points)
+
+score+=points
+
+scoreBox.innerText=score+" / 100"
+
+progress.style.width=(score)+"%"
+
+mouth.classList.add("chew")
+
+showBodria()
+
+setTimeout(()=>{
+mouth.classList.remove("chew")
+},200)
+
+eatSound.currentTime=0
+eatSound.play()
+
+obj.remove()
+
+if(score>=100){
+gift.style.display="block"
+}
+
+}
+
+}
+
+document.addEventListener("mousemove",(e)=>{
+mai.style.left=e.clientX-60+"px"
+})
+
+document.addEventListener("touchmove",(e)=>{
+mai.style.left=e.touches[0].clientX-60+"px"
+})
+
+</script>
+
+</body>
+</html>
